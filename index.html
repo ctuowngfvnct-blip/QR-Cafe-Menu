@@ -33,7 +33,7 @@
     font-size:16px;
   }
   .display{font-family:'IBM Plex Mono', monospace; font-weight:700; letter-spacing:-0.01em;}
-  button{font-family:inherit; cursor:pointer;}
+  button{font-family:inherit; cursor:pointer; color:inherit; -webkit-appearance:none; appearance:none;}
   #app{max-width:560px; margin:0 auto; min-height:100vh; background:transparent; position:relative; padding-bottom:118px;}
 
   /* ---------- top bar ---------- */
@@ -127,6 +127,7 @@
   .card{
     background:transparent; border:none; border-radius:0;
     display:flex; flex-direction:column; text-align:left; padding:0;
+    color:var(--ink);
   }
   .card-img{width:100%; aspect-ratio:1/1; background:transparent; display:flex; align-items:center; justify-content:center; overflow:visible;}
   .card-img img{width:92%; height:92%; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(20,16,10,0.14));}
@@ -190,7 +191,7 @@
   .screen{position:fixed; inset:0; background:var(--bg); z-index:70; overflow-y:auto; display:none; max-width:560px; margin:0 auto;}
   .screen.open{display:block;}
   .screen-top{display:flex; align-items:center; gap:12px; padding:18px; position:sticky; top:0; background:var(--bg); z-index:2; border-bottom:1px solid var(--line);}
-  .back-btn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center; flex:none; font-size:18px;}
+  .back-btn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); display:flex; align-items:center; justify-content:center; flex:none; font-size:18px;}
   .screen-title{font-size:19px; font-weight:700;}
 
   .line-item{display:flex; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line);}
@@ -361,7 +362,7 @@ const T = {
   notes: {vi:'Yêu cầu thêm (tuỳ chọn)', en:'Extra requests (optional)', ko:'추가 요청 (선택)', ja:'追加のご要望（任意）', zh:'附加要求（可选）', fr:'Demandes supplémentaires (facultatif)'},
   qty: {vi:'Số lượng', en:'Quantity', ko:'수량', ja:'数量', zh:'数量', fr:'Quantité'},
 
-  s100:{vi:'Bình thường', en:'Regular', ko:'보통', ja:'普通', zh:'正常', fr:'Normal'},
+  s100:{vi:'Đường bình thường', en:'Regular sugar', ko:'보통 당도', ja:'普通の甘さ', zh:'正常糖', fr:'Sucre normal'},
   s70:{vi:'70%', en:'70%', ko:'70%', ja:'70%', zh:'70%', fr:'70%'},
   s50:{vi:'50%', en:'50%', ko:'50%', ja:'50%', zh:'50%', fr:'50%'},
   s30:{vi:'30%', en:'30%', ko:'30%', ja:'30%', zh:'30%', fr:'30%'},
@@ -371,7 +372,7 @@ const T = {
   iceLess:{vi:'Ít đá', en:'Less ice', ko:'얼음 적게', ja:'氷少なめ', zh:'少冰', fr:'Peu de glace'},
   iceNone:{vi:'Không đá', en:'No ice', ko:'얼음 없음', ja:'氷なし', zh:'去冰', fr:'Sans glace'},
 
-  milkRegular:{vi:'Bình thường', en:'Regular', ko:'보통', ja:'普通', zh:'正常', fr:'Normal'},
+  milkRegular:{vi:'Sữa bình thường', en:'Regular milk', ko:'보통 우유', ja:'普通のミルク', zh:'正常奶', fr:'Lait normal'},
   milkLess:{vi:'Ít sữa', en:'Less milk', ko:'우유 적게', ja:'ミルク少なめ', zh:'少奶', fr:'Moins de lait'},
   milkMore:{vi:'Nhiều sữa', en:'Extra milk', ko:'우유 많이', ja:'ミルク多め', zh:'多奶', fr:'Plus de lait'},
 
