@@ -55,6 +55,9 @@ A zero-backend, client-side web application designed to bridge the communication
 * **Order Ticket Optimization**: 
   * **Visual Identifiers**: Added product thumbnails directly into the order ticket layout for instant visual recognition by the shop owner.
   * **Typography Scale**: Maximized font sizing and contrast on the final ticket (Titles: 22px, Items: 19px bold, Options: 15.5px bold with `#2d251e` dark ink) to ensure perfect legibility at arm's length.
+* **Cross-Browser & Mobile Styling Fixes (iOS/Safari)**:
+  * Added `color: inherit` and `-webkit-appearance: none` to `button` elements.
+  * Explicitly applied `color: var(--ink)` to `.card` (drink titles) and `.back-btn` (back arrow) to prevent Safari on iOS from defaulting to blue link text styles.
 
 ### Active Design Refinements
 1. **Menu Typography**:
