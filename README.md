@@ -49,7 +49,7 @@ A zero-backend, client-side web application designed to bridge the communication
 ## 4. Current Repository State & Ongoing Refinement
 
 ### Existing Deliverable
-* `menu_paper.html`: Working single-file static menu prototype containing 32 items across 6 categories, extracted from the original A4 paper menu PDF.
+* `index.html`: Working single-file static menu prototype containing 32 items across 6 categories, extracted from the original A4 paper menu PDF.
 
 ### Active Design Refinements
 1. **Typography**:
@@ -68,6 +68,6 @@ A zero-backend, client-side web application designed to bridge the communication
 When executing tasks in this codebase, adhere strictly to the following parameters:
 
 1. **Maintain Zero-Backend Architecture**: Do not introduce server code, API dependencies, or external runtime databases unless explicitly requested.
-2. **Preserve Single-File Integrity**: Keep the application self-contained in `menu_paper.html` (or inline styles/scripts) unless modularizing for build tooling.
+2. **Preserve Single-File Integrity**: Keep the application self-contained in `index.html` (or inline styles/scripts) unless modularizing for build tooling.
 3. **Strict Order Ticket Localization**: Ensure all order summary items, option strings, and instructional guidance in the ticket view remain strictly in Vietnamese.
 4. **Mobile-First Responsive Layout**: Prioritize touch targets, smooth scrolling, and viewport readability on mobile browsers.
