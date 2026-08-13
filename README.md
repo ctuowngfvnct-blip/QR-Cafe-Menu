@@ -48,18 +48,20 @@ A zero-backend, client-side web application designed to bridge the communication
 
 ## 4. Current Repository State & Ongoing Refinement
 
-### Existing Deliverable
+### Existing Deliverable & Completed Enhancements
 * `index.html`: Working single-file static menu prototype containing 32 items across 6 categories, extracted from the original A4 paper menu PDF.
+* **Background & Branding**: Implemented a seamless, non-stretching custom textured paper background (`menu_paper` asset, `background-repeat: repeat`) for a comfortable viewing experience.
+* **Instructional UI (`guide-banner`)**: Redesigned utilizing a "Torn Receipt Stub" concept. It features a stark white background (`#ffffff`) with high-contrast black ink (`#14100a`), dashed borders, and radial-gradient perforated edges for an authentic thermal receipt aesthetic.
+* **Order Ticket Optimization**: 
+  * **Visual Identifiers**: Added product thumbnails directly into the order ticket layout for instant visual recognition by the shop owner.
+  * **Typography Scale**: Maximized font sizing and contrast on the final ticket (Titles: 22px, Items: 19px bold, Options: 15.5px bold with `#2d251e` dark ink) to ensure perfect legibility at arm's length.
 
 ### Active Design Refinements
-1. **Typography**:
+1. **Menu Typography**:
    * Integrate monospace font family matching the physical print menu (`Dexford` font styling/fallback).
-   * Increase base font sizing across menu titles and option labels for improved legibility.
-2. **Product Image Presentation**:
-   * Remove solid background cards (`#fbf...`) behind drink images.
+2. **Product Image Presentation (Main Menu)**:
+   * Remove solid background cards (`#fbf...`) behind drink images in the browsing view.
    * Apply transparent/cutout image styling over subtle line dividers to mimic floating elements from the physical print design.
-3. **Background & Branding**:
-   * Replace plain background with custom textured paper background (`menu_paper` paper texture asset) consistent with the physical menu design.
 
 ---
 
