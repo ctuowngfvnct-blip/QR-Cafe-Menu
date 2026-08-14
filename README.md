@@ -63,7 +63,77 @@ A zero-backend, client-side web application designed to bridge the communication
 
 ---
 
-## 5. Development Tasks for Antigravity CLI Agent
+## 5. Breakfast Cross-Sell: Bò né (`Đồ ăn` Category)
+
+### Business Context
+* The shop is primarily a Korean/Japanese-inspired coffee house. A new breakfast item — **Bò né** (Vietnamese sizzling steak & eggs) — needs to be discoverable without breaking the restrained café aesthetic or overshadowing the coffee menu.
+* Both UX variants below are implemented in parallel for A/B comparison with the shop owner.
+
+### Menu Data Changes
+* Add category **`Đồ ăn` / Food** as the **2nd chip** in the horizontal category bar (immediately after `Cà phê`).
+* Add item **`bo_ne`**: `{ id:'bo_ne', cat:'food', vi:'Bò né', en:'Sizzling steak & eggs', price:55, fixed:true, hot:true, milk:false }` — uses placeholder image (same SVG fallback as other items without assets). **Price TBD** with owner.
+* Default active category remains **`coffee`**.
+
+---
+
+### PA1 — Peek Chip + Accent Contrast (Von Restorff Effect)
+
+**Goal:** Subtle visual salience on the `Đồ ăn` chip so it stands out in peripheral vision without a loud "NEW" badge.
+
+| Element | Implementation |
+|---|---|
+| Chip order | `CATS` array: `coffee` → `food` (peek) → `matcha` → … |
+| Accent border | `.cat-chip.peek` uses `border-color: var(--accent)` instead of `var(--line)` |
+| Accent dot | `::after` pseudo-element — 5px circle, `background: var(--accent)`, top-right of chip |
+| Active state | Peek styling suppressed when chip is `.active` (user already selected it) |
+| Flag | `{ id:'food', vi:'Đồ ăn', peek:true }` on the category object |
+
+**Files:** `index.html` — CSS block under `.cat-chip`, `CATS` array, chip render template in `render()`.
+
+---
+
+### PA2 — Contextual Cross-Sell Nudge (Coffee → Bò né)
+
+**Goal:** After a customer adds any **coffee** drink, gently suggest Bò né — minimal, receipt-styled, non-blocking.
+
+| Trigger | Condition |
+|---|---|
+| Item added | New cart line (not edit-save) with `item.cat === 'coffee'` |
+| Cart state | `bo_ne` not already in cart |
+| Dismissal | User tapped ✕ or accepted nudge — `crossSellDismissed` prevents repeat for session |
+
+| UI | Implementation |
+|---|---|
+| Placement | Fixed strip **above** `.cart-bar` (only when cart is visible) |
+| Aesthetic | `.cross-sell-nudge` — `var(--paper)` background, dashed `var(--line)` border, perforated edges (same radial-gradient technique as `.guide-banner`) |
+| Copy (i18n) | `crossSellNudge` key in `T` — e.g. VI: *"Thêm Bò né cho bữa sáng trọn vị?"* + arrow CTA |
+| CTA tap | Dismiss nudge → switch `activeCat` to `food` → open `bo_ne` item sheet |
+| Dismiss (✕) | Set `crossSellDismissed = true`, hide nudge |
+
+**Files:** `index.html` — CSS for `.cross-sell-nudge`, i18n strings, `state.showCrossSellNudge` / `state.crossSellDismissed`, logic in `confirmDraft()` + `bindTop()` / `render()`.
+
+---
+
+### Testing Checklist (Owner Review)
+- [ ] **PA1:** On load, `Cà phê` is active; `Đồ ăn` chip shows accent border + dot; other chips unchanged.
+- [ ] **PA1:** Tap `Đồ ăn` → grid shows Bò né; chip goes active (peek styling off).
+- [ ] **PA2:** Add any coffee → nudge appears above cart bar.
+- [ ] **PA2:** Tap nudge → Bò né sheet opens; nudge disappears.
+- [ ] **PA2:** Dismiss ✕ → nudge does not reappear on subsequent coffee adds (same session).
+- [ ] **PA2:** Add Bò né manually → nudge never shows.
+- [ ] Order ticket still renders Bò né line in Vietnamese with correct price.
+
+---
+
+### PA2 Completion Status
+* **Completed:** Receipt-style cross-sell nudge is now wired into the live cart flow.
+* It appears after adding a new coffee line, only while Bò né is absent from the cart, and only until it is dismissed or accepted during the current session.
+* The arrow CTA changes the active category to Food and opens the Bò né customization sheet. Dismissal and manually adding Bò né both hide the prompt without disturbing the main menu browse flow.
+* Implementation points: `canShowCrossSellNudge()` guard, `state.showCrossSellNudge` / `state.crossSellDismissed`, `confirmDraft()` trigger, plus nudge bindings in `bindTop()`.
+
+---
+
+## 6. Development Tasks for Antigravity CLI Agent
 
 When executing tasks in this codebase, adhere strictly to the following parameters:
 
