@@ -1,4 +1,11 @@
-## khung hướng dẫn (guide-banner)
+C:\Users\ctuow\Pictures\Temp\Screenshot 2026-08-13 161840.png
 
-dù loại bỏ màu --accent-soft bị lệch tone rồi nhưng ải màu gradient kem ấm (#ede7db đến #e2d9c8) cũng bị lệch tone nốt,
-tui không muốn dải màu kem/be ấm trong giao diện này luôn cơ, chỉnh sửa lại lần nữa nhé, vẫn là concept giấy vintage/giấy xi măng, hoá đơn, vết xé/răng cưa gì đó nhưng không phải là màu kem/be/cà phê nhé.
+C:\Users\ctuow\Pictures\Temp\IMG_1382.png
+
+## Phần tóm tắt option bị hiển thị trùng chữ "bình thường"
+
+tui phát hiện với những lựa chọn xong đường bình thường và sữa bình thường thì hiển thị lại có 2 chữ "bình thường", như vậy thì mẹ tui nhìn sẽ không biết cái "bình thường" đó là bình thường gì.
+
+## Tên món nước và icon mũi tên trong ô tròn bị đổi thành màu xanh dương
+
+trên trình duyệt điện thoại, quét qr lại bị tên các món nước đổi màu thành xanh dương !?, và các dấu mũi tên trong ô tròn cũng bị màu xanh dương.
