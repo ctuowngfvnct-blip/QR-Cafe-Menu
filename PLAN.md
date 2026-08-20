@@ -70,3 +70,44 @@
       • Trong mảng ITEMS, mỗi món khai báo đường dẫn ảnh trực quan: img: 'images/cf_den.webp'.
       • Hàm itemImgHtml() tự động hỗ trợ: đường dẫn cục bộ (images/...), tên file đơn giản, link ảnh online (http...) hoặc trả về icon SVG nếu img: null (như món Bò né, Sữa chua đá).
       • Khi muốn thêm món/đổi ảnh: Bạn chỉ cần bỏ ảnh mới vào thư mục images/ và gán tên file vào img: 'images/ten_anh.webp'.
+
+# PLAN 3
+
+  ### PROMPT
+
+    - T vừa thêm @indexForIntern.html và @stylesForIntern.css, hãy refactor 2 file này, goal là for dummies. Mình không viết code cho Sếp, mình không viết code cho Senior, mình không viết code cho khách hàng khó tính, mình đang viết code cho một bé sinh viên Intern sao cho bé có khả năng hiểu, bắt kịp tiến độ và dễ dàng đụng tay vào chỉnh sửa những task nhỏ mà không làm hỏng những phần khác (ex: thay đổi ảnh đồ uống, thay đổi nội dung của một thẻ text, etc.), 2 file này sẽ dành cho bé practice và dạn tay chỉnh sửa trước khi bắt đầu giao task ở file gốc.
+
+  ### 1. Cải tiến trong indexForIntern.html
+
+  • Bảng hướng dẫn (Cheat Sheet) ngay đầu file:
+      • Hướng dẫn cụ thể 4 task phổ biến nhất bằng tiếng Việt:
+          • Task 1: Đổi giá tiền, đổi tên món.
+          • Task 2: Đổi ảnh món (chỉ cần thả ảnh vào thư mục images/ và gán tên file).
+          • Task 3: Thêm món mới vào menu (có sẵn mẫu cú pháp rõ ràng).
+          • Task 4: Sửa câu chữ thông báo, nút bấm trong từ điển 6 ngôn ngữ.
+
+  • Cấu trúc 8 phần tách bạch, tên biến tự giải thích (Self-explanatory):
+      • Đổi tên biến sang dạng tường minh: CATEGORIES, MENU_ITEMS, TRANSLATIONS, AppState, formatPrice, getItemById,...
+      • Giải thích chi tiết ý nghĩa từng thuộc tính của món: id, cat, vi, en, price, milk, hot, fixed, img.
+      • Mỗi hàm xử lý đều có chú thích chức năng, tham số đầu vào và kết quả trả về.
+
+  ──────
+  ### 2. Cải tiến trong stylesForIntern.css
+
+  • Làm sạch file CSS (giảm từ 137 KB xuống chỉ còn ~20 KB):
+      • Trích xuất chuỗi base64 ảnh giấy sần thành file paper_texture.jpg, loại bỏ chuỗi mã hóa dài ngoằng gây lag trình soạn thảo.
+  • Phân chia 11 khối CSS với chỉ dẫn cụ thể (👉 Sửa ở đây nếu muốn...):
+      1. Màu sắc & Biến toàn cục (:root)
+      2. Cấu trúc khung trang & Nền giấy
+      3. Thanh tiêu đề & Nút đổi ngôn ngữ
+      4. Banner hướng dẫn kiểu hóa đơn xé
+      5. Lưới thẻ danh mục trang chủ
+      6. Lưới chọn món & Chip trượt ngang
+      7. Bảng tùy chọn món (Đường, Đá, Sữa, Topping)
+      8. Thanh giỏ hàng nổi dưới đáy
+      9. Màn hình xem lại giỏ hàng
+      10. Phiếu đặt món cho chủ quán (Thermal Ticket)
+      11. Màn hình không tìm thấy món
+
+  ──────
+  │ Giờ đây bé Intern có thể mở trực tiếp indexForIntern.html và stylesForIntern.css để tập sửa thử các task nhỏ (đổi tên, đổi giá, thêm món, đổi màu nút) mà không lo làm hỏng logic của file gốc!
