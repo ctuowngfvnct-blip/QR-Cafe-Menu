@@ -55,6 +55,14 @@ A zero-backend, client-side web application designed to bridge the communication
 * **Order Ticket Optimization**: 
   * **Visual Identifiers**: Added product thumbnails directly into the order ticket layout for instant visual recognition by the shop owner.
   * **Typography Scale**: Maximized font sizing and contrast on the final ticket (Titles: 22px, Items: 19px bold, Options: 15.5px bold with `#2d251e` dark ink) to ensure perfect legibility at arm's length.
+* **Visual Category Cards Home Screen & Quick-Browse Flow**:
+  * **Visual Orientation Entry Point**: Replaced initial text-only browsing with an image-rich 2-column Category Cards home grid upon QR scan. Each card displays a representative drink image, bilingual title, and total item count.
+  * **Floating / Seamless Cutout Aesthetic**: Category cards share the exact same grid dimensions, aspect ratios, line dividers, and floating cutout aesthetic as item cards (`.card`), creating a 100% smooth, uniform visual transition when selecting a category.
+  * **Curated 'All' & 'Best Sellers'**: Integrated dedicated "Tất cả món" (All items) and "Bán chạy" (Best sellers) cards for fast decision-making.
+  * **Seamless Dual-Layer Navigation**: Tapping a category card transitions to the detailed item grid with a prominent "← Danh mục" back button, while retaining the horizontal chip bar for instant category switching without back-and-forth friction.
+* **Modular Image Asset Directory (`images/`)**:
+  * Extracted all inline base64 WebP images into a dedicated `images/` directory (e.g. `images/cf_den.webp`, `images/cf_sua.webp`).
+  * Reduced `index.html` file size by ~94% (from ~506 KB down to ~35 KB) and enabled easy addition/removal of drink images.
 * **Cross-Browser & Mobile Styling Fixes (iOS/Safari)**:
   * Added `color: inherit` and `-webkit-appearance: none` to `button` elements.
   * Explicitly applied `color: var(--ink)` to `.card` (drink titles) and `.back-btn` (back arrow) to prevent Safari on iOS from defaulting to blue link text styles.
