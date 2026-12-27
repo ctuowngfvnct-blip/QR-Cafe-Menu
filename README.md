@@ -1,156 +1,94 @@
-# OrderQR - Visual Menu & Order Translator for Coffee Shop
+# na café — QR menu & order translator
 
-A zero-backend, client-side web application designed to bridge the communication gap between foreign customers and a non-English speaking coffee shop owner in Vietnam via a localized digital QR menu.
+A static web menu for a small Korean/Japanese-style café in Vietnam. Customers scan a QR code, build an order in their own language, then **show their phone** to the owner, who reads the order in Vietnamese.
 
----
+- **The owner** is an elderly Vietnamese speaker who does not speak English and is not comfortable with technology. She needs no app, dashboard or login.
+- **Customers** are often foreign tourists. The interface comes in 6 languages: vi, en, ko, ja, zh, fr.
+- **No backend, no build step, no dependencies.** Double-click `index.html` to run it.
 
-## 1. Project Background & Core Requirements
+## Flow
 
-* **Target User & Context**: 
-  * The shop owner is an elderly Vietnamese speaker with no English proficiency and limited tech literacy.
-  * A large portion of customers are foreign tourists who do not speak Vietnamese.
-* **Core Problem**:
-  * Avoid order misunderstandings when customizing drinks (sweetness, ice, milk, packaging, special requests).
-  * Eliminate complex tech hurdles for the owner (no management dashboard, no order notification hardware, no app installation).
-* **Operational Workflow**:
-  1. Customer scans a physical QR code at the shop entrance/table.
-  2. Customer browses the menu in their preferred language (UI supports multi-language selection: English, Korean, Japanese, Chinese, French, Vietnamese).
-  3. Customer selects drinks and customizes options (ice level, sugar level, milk alternatives, packaging, notes).
-  4. Customer adds items to an in-memory cart (supports ordering multiple cups with individual drink options).
-  5. The application generates a **Vietnamese Order Summary ("Order Ticket")**.
-  6. Customer physically presents their phone screen to the shop owner.
-  7. The owner reads the clear, large-text Vietnamese order and prepares the drinks.
+```
+#/  home ──► #/coffee ──► #/coffee/cf_den ──► #/cart ──► #/ticket
+    categories   drinks      options sheet       review      Vietnamese ticket
+```
 
----
+The address after `#` says where the customer is, so the phone's Back button works. The cart survives a reload and is forgotten when the tab closes (`sessionStorage`).
 
-## 2. Technical Architecture & System Constraints
+## Codebase
 
-* **Architecture**: Pure Static Web Application (Single Page Application / Single HTML File).
-* **Backend / Database**: **None**. All state management (cart, language selection, customizations) lives entirely in client-side memory (`localStorage` optional).
-* **Hosting**: Cloudflare Pages / Vercel / GitHub Pages (Free tier static hosting).
-* **Domain Strategy**: Uses a custom root domain or subdomain to ensure physical QR codes remain valid indefinitely regardless of hosting migration.
-* **Localization Strategy**:
-  * **UI Text & Labels**: Pre-translated statically across supported languages.
-  * **Drink Names & Descriptions**: Hand-crafted static translations with explanatory context (e.g., *"Bạc xỉu - Vietnamese condensed milk coffee with extra milk"*).
-  * **Final Order Ticket**: **Always forced to 100% Vietnamese**, regardless of the user's selected language.
-  * **Fallback**: Auto-detects browser locale, defaulting to English for unsupported languages.
+| File | What is in it | Edit it when |
+|---|---|---|
+| `index.html` | Empty shell that loads the files below | Almost never |
+| `js/menu.js` | Categories, items, prices, the suggested dish | The menu changes |
+| `js/i18n.js` | Every sentence, in 6 languages | Wording changes |
+| `js/store.js` | Language, cart, totals, saving to `sessionStorage` | Order logic changes |
+| `js/views.js` | Functions that turn data into HTML, one per screen | A screen's content changes |
+| `js/app.js` | Address handling and taps | Behaviour changes |
+| `styles.css` | All styling; colours are at the top | The look changes |
+| `images/` | Drink cutouts (`.webp`), ink drawings (`.svg`), paper texture | Photos change |
 
----
+The scripts are plain `<script>` tags rather than ES modules, because modules do not load when the file is opened by double-click. Their order in `index.html` matters.
 
-## 3. Key UX & Safety Edge Cases
+### Common edits
 
-* **No Automatic Order Submission**: To prevent customers from submitting an order digitally and waiting passively without showing the screen, the final UI explicitly instructs the customer to present their phone.
-* **Off-Menu Requests**: Provides a dedicated "Item not on menu" option that displays a fixed Vietnamese statement: *"Khách muốn gọi món không có trong menu, vui lòng hỏi trực tiếp nhân viên"* (Customer wants an off-menu item, please inquire directly).
-* **Readability**: Large, high-contrast Vietnamese typography optimized for reading at arm's length.
-* **Order Summary UI**: Styled visually like a physical paper receipt with perforated edges to anchor the mental model of presenting a physical receipt.
+- **Price or name:** edit the item's line in `js/menu.js`.
+- **Photo:** put a transparent `.webp` (about 300 px tall) in `images/`, then set the item's `img` to its file name.
+- **New item:** copy a line in `ITEMS`, give it a new `id`, and choose its `options`.
+- **Wording:** find the key in `js/i18n.js` and change the language you need.
+- **Suggest another dish, or none:** change `SUGGESTED_ITEM` in `js/menu.js` (`null` turns it off).
 
----
+## Rules to keep
 
-## 4. Current Repository State & Ongoing Refinement
+1. **The ticket is always in Vietnamese,** whatever language the customer picked.
+2. **Never imply the order was sent.** The last screen must tell the customer to show the phone.
+3. **Ticket text stays large and high-contrast.** Anything that differs from the usual recipe is bold.
+4. **No backend** unless there is a real need for one.
 
-### Existing Deliverable & Completed Enhancements
-* `index.html`: Working single-file static menu prototype containing 32 items across 6 categories, extracted from the original A4 paper menu PDF.
-* **Background & Branding**: Implemented a seamless, non-stretching custom textured paper background (`menu_paper` asset, `background-repeat: repeat`) for a comfortable viewing experience.
-* **Instructional UI (`guide-banner`)**: Redesigned utilizing a "Torn Receipt Stub" concept. It features a stark white background (`#ffffff`) with high-contrast black ink (`#14100a`), dashed borders, and radial-gradient perforated edges for an authentic thermal receipt aesthetic.
-* **Order Ticket Optimization**: 
-  * **Visual Identifiers**: Added product thumbnails directly into the order ticket layout for instant visual recognition by the shop owner.
-  * **Typography Scale**: Maximized font sizing and contrast on the final ticket (Titles: 22px, Items: 19px bold, Options: 15.5px bold with `#2d251e` dark ink) to ensure perfect legibility at arm's length.
-* **Visual Category Cards Home Screen & Quick-Browse Flow**:
-  * **Visual Orientation Entry Point**: Replaced initial text-only browsing with an image-rich 2-column Category Cards home grid upon QR scan. Each card displays a representative drink image, bilingual title, and total item count.
-  * **Floating / Seamless Cutout Aesthetic**: Category cards share the exact same grid dimensions, aspect ratios, line dividers, and floating cutout aesthetic as item cards (`.card`), creating a 100% smooth, uniform visual transition when selecting a category.
-  * **Curated 'All' & 'Best Sellers'**: Integrated dedicated "Tất cả món" (All items) and "Bán chạy" (Best sellers) cards for fast decision-making.
-  * **Seamless Dual-Layer Navigation**: Tapping a category card transitions to the detailed item grid with a prominent "← Danh mục" back button, while retaining the horizontal chip bar for instant category switching without back-and-forth friction.
-* **Modular Image Asset Directory (`images/`)**:
-  * Extracted all inline base64 WebP images into a dedicated `images/` directory (e.g. `images/cf_den.webp`, `images/cf_sua.webp`).
-  * Reduced `index.html` file size by ~94% (from ~506 KB down to ~35 KB) and enabled easy addition/removal of drink images.
-* **Cross-Browser & Mobile Styling Fixes (iOS/Safari)**:
-  * Added `color: inherit` and `-webkit-appearance: none` to `button` elements.
-  * Explicitly applied `color: var(--ink)` to `.card` (drink titles) and `.back-btn` (back arrow) to prevent Safari on iOS from defaulting to blue link text styles.
+## Decision: how bò né is presented
 
-### Active Design Refinements
-1. **Menu Typography**:
-   * Integrate monospace font family matching the physical print menu (`Dexford` font styling/fallback).
-2. **Product Image Presentation (Main Menu)**:
-   * Remove solid background cards (`#fbf...`) behind drink images in the browsing view.
-   * Apply transparent/cutout image styling over subtle line dividers to mimic floating elements from the physical print design.
+The café now sells one food item, bò né (sizzling beef and eggs). Many customers pick a coffee and stop, so they never see it. Leading with food would misrepresent a coffee shop.
 
----
+**Decision: bò né is a suggestion, not a category.** It appears at two points every customer passes:
 
-## 5. Breakfast Cross-Sell: Bò né (`Đồ ăn` Category)
+1. **Home, above the categories:** one quiet line with an ink drawing, seen before choosing a drink. Coffee is still the first category.
+2. **Cart, below the chosen drinks:** the same line with a one-tap Add button, at the moment the customer checks whether the order is complete.
 
-### Business Context
-* The shop is primarily a Korean/Japanese-inspired coffee house. A new breakfast item — **Bò né** (Vietnamese sizzling steak & eggs) — needs to be discoverable without breaking the restrained café aesthetic or overshadowing the coffee menu.
-* Both UX variants below are implemented in parallel for A/B comparison with the shop owner.
+Both disappear once bò né is in the cart. It is also listed under "All items".
 
-### Menu Data Changes
-* Add category **`Đồ ăn` / Food** as the **2nd chip** in the horizontal category bar (immediately after `Cà phê`).
-* Add item **`bo_ne`**: `{ id:'bo_ne', cat:'food', vi:'Bò né', en:'Sizzling steak & eggs', price:55, fixed:true, hot:true, milk:false }` — uses placeholder image (same SVG fallback as other items without assets). **Price TBD** with owner.
-* Default active category remains **`coffee`**.
-
----
-
-### PA1 — Peek Chip + Accent Contrast (Von Restorff Effect)
-
-**Goal:** Subtle visual salience on the `Đồ ăn` chip so it stands out in peripheral vision without a loud "NEW" badge.
-
-| Element | Implementation |
+| Rejected | Why |
 |---|---|
-| Chip order | `CATS` array: `coffee` → `food` (peek) → `matcha` → … |
-| Accent border | `.cat-chip.peek` uses `border-color: var(--accent)` instead of `var(--line)` |
-| Accent dot | `::after` pseudo-element — 5px circle, `background: var(--accent)`, top-right of chip |
-| Active state | Peek styling suppressed when chip is `.active` (user already selected it) |
-| Flag | `{ id:'food', vi:'Đồ ăn', peek:true }` on the category object |
+| Food chip first and active | The first thing shown defines the shop, so it would read as a restaurant |
+| Food chip first, coffee active | Easy to skip, and a category holding one item is a dead end |
+| Floating prompt after adding a coffee (the August version) | Covered the menu, had to be dismissed, and missed anyone who chose matcha or juice |
 
-**Files:** `index.html` — CSS block under `.cat-chip`, `CATS` array, chip render template in `render()`.
+If the café reaches three or more dishes, add a `food` entry to `CATEGORIES`.
 
----
+## Progress
 
-### PA2 — Contextual Cross-Sell Nudge (Coffee → Bò né)
+### December 2026: clean-up and bò né
+- [x] Split the single-file script into `js/` by responsibility
+- [x] Remove duplicates and leftovers: base64 texture in the CSS, `PLAN.md`, the `*ForIntern` copies
+- [x] Fix the bugs found while reviewing:
+  - Cards in one row sat at different heights
+  - Bò né showed a coffee cup and offered straws and ice
+  - A whole coconut asked for sugar and ice levels
+  - Contradictory choices were allowed ("no straw" with "extra straw", "no ice" with "ice on the side")
+  - The phone's Back button left the site and lost the order
+  - Editing a line from the cart did not return to the cart
+  - The selected category chip was off-screen
+  - "70%" on the ticket did not say 70% of what
+  - Pinch-to-zoom was blocked
+- [x] Bò né suggestion on home and in the cart, replacing the floating prompt
+- [x] Test the full order flow in all 6 languages
 
-**Goal:** After a customer adds any **coffee** drink, gently suggest Bò né — minimal, receipt-styled, non-blocking.
+### Before going live
+- [ ] Confirm the bò né price with the owner (55k is a placeholder)
+- [ ] Confirm whether bò né is sold all day or only in the morning
+- [ ] Check usage rights for the drink photos: some came from the web, e.g. a citypng.com watermark on the avocado smoothie source
+- [ ] Real photos for bò né, sữa chua đá and sữa chua hạt đát
+- [ ] Try it on a real iPhone and a real Android phone
+- [ ] Put it on the final domain, then print the QR code
 
-| Trigger | Condition |
-|---|---|
-| Item added | New cart line (not edit-save) with `item.cat === 'coffee'` |
-| Cart state | `bo_ne` not already in cart |
-| Dismissal | User tapped ✕ or accepted nudge — `crossSellDismissed` prevents repeat for session |
-
-| UI | Implementation |
-|---|---|
-| Placement | Fixed strip **above** `.cart-bar` (only when cart is visible) |
-| Aesthetic | `.cross-sell-nudge` — `var(--paper)` background, dashed `var(--line)` border, perforated edges (same radial-gradient technique as `.guide-banner`) |
-| Copy (i18n) | `crossSellNudge` key in `T` — e.g. VI: *"Thêm Bò né cho bữa sáng trọn vị?"* + arrow CTA |
-| CTA tap | Dismiss nudge → switch `activeCat` to `food` → open `bo_ne` item sheet |
-| Dismiss (✕) | Set `crossSellDismissed = true`, hide nudge |
-
-**Files:** `index.html` — CSS for `.cross-sell-nudge`, i18n strings, `state.showCrossSellNudge` / `state.crossSellDismissed`, logic in `confirmDraft()` + `bindTop()` / `render()`.
-
----
-
-### Testing Checklist (Owner Review)
-- [ ] **PA1:** On load, `Cà phê` is active; `Đồ ăn` chip shows accent border + dot; other chips unchanged.
-- [ ] **PA1:** Tap `Đồ ăn` → grid shows Bò né; chip goes active (peek styling off).
-- [ ] **PA2:** Add any coffee → nudge appears above cart bar.
-- [ ] **PA2:** Tap nudge → Bò né sheet opens; nudge disappears.
-- [ ] **PA2:** Dismiss ✕ → nudge does not reappear on subsequent coffee adds (same session).
-- [ ] **PA2:** Add Bò né manually → nudge never shows.
-- [ ] Order ticket still renders Bò né line in Vietnamese with correct price.
-
----
-
-### PA2 Completion Status
-* **Completed:** Receipt-style cross-sell nudge is now wired into the live cart flow.
-* It appears after adding a new coffee line, only while Bò né is absent from the cart, and only until it is dismissed or accepted during the current session.
-* The arrow CTA changes the active category to Food and opens the Bò né customization sheet. Dismissal and manually adding Bò né both hide the prompt without disturbing the main menu browse flow.
-* Implementation points: `canShowCrossSellNudge()` guard, `state.showCrossSellNudge` / `state.crossSellDismissed`, `confirmDraft()` trigger, plus nudge bindings in `bindTop()`.
-
----
-
-## 6. Development Tasks for Antigravity CLI Agent
-
-When executing tasks in this codebase, adhere strictly to the following parameters:
-
-1. **Maintain Zero-Backend Architecture**: Do not introduce server code, API dependencies, or external runtime databases unless explicitly requested.
-2. **Preserve Single-File Integrity**: Keep the application self-contained in `index.html` (or inline styles/scripts) unless modularizing for build tooling.
-3. **Strict Order Ticket Localization**: Ensure all order summary items, option strings, and instructional guidance in the ticket view remain strictly in Vietnamese.
-4. **Mobile-First Responsive Layout**: Prioritize touch targets, smooth scrolling, and viewport readability on mobile browsers.
+### Later
+- [ ] Item and category names in Korean, Japanese, Chinese and French (only Vietnamese and English today)
